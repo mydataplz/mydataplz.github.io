@@ -4,8 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>데이터 복구 접수</title>
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="app.js?v=4" defer></script>
+  <script>
+    /* 테마를 CSS보다 먼저 적용해서 깜빡임 방지 */
+    try {
+      var t = localStorage.getItem("theme") ||
+              (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
   <div class="container">
@@ -92,7 +100,7 @@
       </ul>
     </section>
 
-    <p class="change-plat"><a href="./">주문한 곳 다시 고르기</a></p>
+    <p class="change-plat"><a href="./" id="change-plat">주문한 곳 다시 고르기</a></p>
     </div>
 
     <footer class="footer" id="footer">
