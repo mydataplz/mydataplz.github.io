@@ -1,0 +1,309 @@
+:root {
+  --bg: #f8fafc;
+  --card-bg: #ffffff;
+  --border: #e2e8f0;
+  --divider: #f1f5f9;
+  --text-primary: #0f172a;
+  --text-body: #1e293b;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-footer: #94a3b8;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --badge-bg: #eff6ff;
+  --badge-text: #2563eb;
+  --chip-bg: #f1f5f9;
+  --chip-text: #334155;
+  --help-bg: #f8fafc;
+  --notice-bg: #fffbeb;
+  --notice-border: #fde68a;
+  --notice-text: #92400e;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --card-bg: #1e293b;
+  --border: #334155;
+  --divider: #293548;
+  --text-primary: #f8fafc;
+  --text-body: #e2e8f0;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-footer: #64748b;
+  --accent: #3b82f6;
+  --accent-hover: #2563eb;
+  --badge-bg: rgba(59, 130, 246, 0.16);
+  --badge-text: #60a5fa;
+  --chip-bg: #334155;
+  --chip-text: #e2e8f0;
+  --help-bg: #162032;
+  --notice-bg: rgba(245, 158, 11, 0.12);
+  --notice-border: rgba(245, 158, 11, 0.35);
+  --notice-text: #fcd34d;
+}
+
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  padding: 48px 16px 64px;
+  background-color: var(--bg);
+  color: var(--text-body);
+  font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Malgun Gothic", "맑은 고딕", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+.container {
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+/* 상단 타이틀 및 테마 버튼 */
+.header {
+  margin-bottom: 28px;
+}
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+.badge {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--badge-text);
+  background-color: var(--badge-bg);
+  padding: 4px 10px;
+  border-radius: 999px;
+}
+.theme-btn {
+  appearance: none;
+  background-color: var(--card-bg);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.theme-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
+}
+h1 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+.subtitle {
+  margin: 0;
+  font-size: 15px;
+  color: var(--text-muted);
+}
+
+/* 공통 카드 */
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 24px;
+  margin-bottom: 16px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+/* 다운로드 영역 */
+.dl-card {
+  text-align: center;
+  padding: 28px 24px;
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background-color: var(--accent);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  padding: 13px 28px;
+  border-radius: 10px;
+  transition: background-color 0.15s ease;
+}
+.dl-btn:hover {
+  background-color: var(--accent-hover);
+}
+.dl-meta {
+  margin-top: 10px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* 주의사항 배너 */
+.notice {
+  background-color: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  color: var(--notice-text);
+  border-radius: 10px;
+  padding: 13px 16px;
+  font-size: 14px;
+  margin-bottom: 16px;
+}
+.notice strong {
+  font-weight: 700;
+}
+
+/* 섹션 제목 */
+h2 {
+  margin: 0 0 18px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+/* 단계 리스트 */
+.step-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.step-item {
+  display: flex;
+  gap: 14px;
+  padding-bottom: 18px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--divider);
+}
+.step-item:last-child {
+  padding-bottom: 0;
+  margin-bottom: 0;
+  border-bottom: none;
+}
+.step-num {
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background-color: var(--chip-bg);
+  color: var(--chip-text);
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+.step-body {
+  flex: 1;
+}
+.step-title {
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+.step-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  background-color: var(--chip-bg);
+  color: var(--chip-text);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+.key {
+  display: inline-block;
+  background-color: var(--chip-bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  padding: 0 6px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--chip-text);
+}
+
+/* SmartScreen 안내 */
+.help-box {
+  background-color: var(--help-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-top: 18px;
+  font-size: 13.5px;
+  color: var(--text-secondary);
+}
+.help-box strong {
+  display: block;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+/* 참고 사항 */
+.info-list {
+  margin: 0;
+  padding-left: 18px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+.info-list li {
+  margin-bottom: 8px;
+}
+.info-list li:last-child {
+  margin-bottom: 0;
+}
+
+.footer {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12.5px;
+  color: var(--text-footer);
+}
+/* 플랫폼 선택 */
+.plat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.plat-btn {
+  display: block;
+  text-align: center;
+  padding: 14px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background-color: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.plat-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--badge-bg);
+}
+.plat-btn-sub {
+  grid-column: 1 / -1;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+.change-plat {
+  text-align: center;
+  margin: 4px 0 0;
+  font-size: 13.5px;
+}
+.change-plat a {
+  color: var(--accent);
+}
+[hidden] { display: none !important; }
