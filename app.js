@@ -13,8 +13,8 @@ const PLATFORMS = {
   jaeneungnet: { name: "재능넷",     contact: false },
   agit:        { name: "재능아지트", contact: false },
   soomgo:      { name: "숨고",       contact: false },
-  daangn:      { name: "당근마켓",   contact: true  },
-  bunjang:     { name: "번개장터",   contact: true  },
+  daangn:      { name: "당근마켓",   contact: false  },
+  bunjang:     { name: "번개장터",   contact: false  },
 };
 
 const RELEASE_BASE = "https://github.com/mydataplz/download/releases/latest/download/";
