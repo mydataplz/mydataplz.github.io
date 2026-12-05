@@ -25,15 +25,15 @@
     </header>
 
     <section class="card dl-card">
-      <a class="dl-btn" href="https://github.com/mydataplz/download/releases/latest/download/recovery_fiverr.zip">
+      <a class="dl-btn" id="dl-link" href="https://github.com/mydataplz/download/releases/latest/download/recovery_fiverr.zip">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span>Download recovery_fiverr.zip</span>
+        <span>Download <span class="zip-name">recovery_fiverr.zip</span></span>
       </a>
-      <div class="dl-meta">Portable single executable, no installation (recovery_fiverr.exe)</div>
+      <div class="dl-meta">Portable single executable, no installation (<span class="exe-name">recovery_fiverr.exe</span>)</div>
     </section>
 
     <div class="notice">
@@ -47,7 +47,7 @@
           <span class="step-num">1</span>
           <div class="step-body">
             <div class="step-title">Unzip and run</div>
-            <p class="step-desc">Unzip <code>recovery_fiverr.zip</code> and run <code>recovery_fiverr.exe</code>.</p>
+            <p class="step-desc">Unzip <code class="zip-name">recovery_fiverr.zip</code> and run <code class="exe-name">recovery_fiverr.exe</code>.</p>
           </div>
         </li>
         <li class="step-item">
@@ -67,8 +67,8 @@
         <li class="step-item">
           <span class="step-num">4</span>
           <div class="step-body">
-            <div class="step-title">Check your Fiverr messages</div>
-            <p class="step-desc">When the upload finishes, you can unplug the device. After recovery, we will send you <strong>a file list and preview link</strong> via Fiverr messages.</p>
+            <div class="step-title">Check your <span class="plat-name">Fiverr</span> messages</div>
+            <p class="step-desc">When the upload finishes, you can unplug the device. After recovery, we will send you <strong>a file list and preview link</strong> via <span class="plat-name">Fiverr</span> messages.</p>
           </div>
         </li>
       </ol>
@@ -92,10 +92,22 @@
     </section>
 
     <footer class="footer">
-      Remote data recovery service · Questions and results are handled via Fiverr messages.
+      Remote data recovery service · Questions and results are handled via <span class="plat-name">Fiverr</span> messages.
     </footer>
   </div>
   <script>
+    var PLATFORMS = {
+      fiverr:        "Fiverr",
+      peopleperhour: "PeoplePerHour"
+    };
+    var id = (new URLSearchParams(location.search).get("p") || "fiverr").toLowerCase();
+    if (!PLATFORMS.hasOwnProperty(id)) id = "fiverr";
+    var zip = "recovery_" + id + ".zip", exe = "recovery_" + id + ".exe";
+    document.getElementById("dl-link").href = "https://github.com/mydataplz/download/releases/latest/download/" + zip;
+    document.querySelectorAll(".zip-name").forEach(function (el) { el.textContent = zip; });
+    document.querySelectorAll(".exe-name").forEach(function (el) { el.textContent = exe; });
+    document.querySelectorAll(".plat-name").forEach(function (el) { el.textContent = PLATFORMS[id]; });
+
     var btn = document.getElementById("theme-toggle");
     function applyTheme(t) {
       document.documentElement.setAttribute("data-theme", t);
