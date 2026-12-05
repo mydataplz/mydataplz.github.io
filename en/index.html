@@ -24,16 +24,23 @@
       <p class="subtitle">No need to ship your drive. Plug it into your PC and securely upload a recovery image instead. Available 24/7.</p>
     </header>
 
+    <section class="card" id="chooser" hidden>
+      <h2>Where did you place your order?</h2>
+      <p class="step-desc" style="margin-bottom:16px">Choose where you ordered to get the right upload tool and instructions.</p>
+      <div class="plat-grid" id="plat-grid"></div>
+    </section>
+
+    <div id="main" hidden>
     <section class="card dl-card">
-      <a class="dl-btn" id="dl-link" href="https://github.com/mydataplz/download/releases/latest/download/recovery_fiverr.zip">
+      <a class="dl-btn" id="dl-link" href="#">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
           <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
           <polyline points="7 10 12 15 17 10"/>
           <line x1="12" y1="15" x2="12" y2="3"/>
         </svg>
-        <span>Download <span class="zip-name">recovery_fiverr.zip</span></span>
+        <span>Download <span class="zip-name"></span></span>
       </a>
-      <div class="dl-meta">Portable single executable, no installation (<span class="exe-name">recovery_fiverr.exe</span>)</div>
+      <div class="dl-meta">Portable single executable, no installation (<span class="exe-name"></span>)</div>
     </section>
 
     <div class="notice">
@@ -47,7 +54,7 @@
           <span class="step-num">1</span>
           <div class="step-body">
             <div class="step-title">Unzip and run</div>
-            <p class="step-desc">Unzip <code class="zip-name">recovery_fiverr.zip</code> and run <code class="exe-name">recovery_fiverr.exe</code>.</p>
+            <p class="step-desc">Unzip <code class="zip-name"></code> and run <code class="exe-name"></code>.</p>
           </div>
         </li>
         <li class="step-item">
@@ -67,8 +74,8 @@
         <li class="step-item">
           <span class="step-num">4</span>
           <div class="step-body">
-            <div class="step-title">Check your <span class="plat-name">Fiverr</span> messages</div>
-            <p class="step-desc">When the upload finishes, you can unplug the device. After recovery, we will send you <strong>a file list and preview link</strong> via <span class="plat-name">Fiverr</span> messages.</p>
+            <div class="step-title">Check your <span class="plat-name"></span> messages</div>
+            <p class="step-desc">When the upload finishes, you can unplug the device. After recovery, we will send you <strong>a file list and preview link</strong> via <span class="plat-name"></span> messages.</p>
           </div>
         </li>
       </ol>
@@ -90,23 +97,35 @@
         <li>All uploaded images and recovered files are deleted 7 days after delivery.</li>
       </ul>
     </section>
+    </div>
 
-    <footer class="footer">
-      Remote data recovery service · Questions and results are handled via <span class="plat-name">Fiverr</span> messages.
-    </footer>
+    <footer class="footer" id="footer">Remote data recovery service</footer>
   </div>
   <script>
+    /* ?p=<id> 로 플랫폼 선택. id 는 recovery-intake 의 platforms/<id>.conf 이름과 같아야 함 */
     var PLATFORMS = {
       fiverr:        "Fiverr",
       peopleperhour: "PeoplePerHour"
     };
-    var id = (new URLSearchParams(location.search).get("p") || "fiverr").toLowerCase();
-    if (!PLATFORMS.hasOwnProperty(id)) id = "fiverr";
-    var zip = "recovery_" + id + ".zip", exe = "recovery_" + id + ".exe";
-    document.getElementById("dl-link").href = "https://github.com/mydataplz/download/releases/latest/download/" + zip;
-    document.querySelectorAll(".zip-name").forEach(function (el) { el.textContent = zip; });
-    document.querySelectorAll(".exe-name").forEach(function (el) { el.textContent = exe; });
-    document.querySelectorAll(".plat-name").forEach(function (el) { el.textContent = PLATFORMS[id]; });
+    var id = (new URLSearchParams(location.search).get("p") || "").toLowerCase();
+    if (!PLATFORMS.hasOwnProperty(id)) {
+      document.getElementById("chooser").hidden = false;
+      var grid = document.getElementById("plat-grid");
+      Object.keys(PLATFORMS).forEach(function (k) {
+        var a = document.createElement("a");
+        a.className = "plat-btn"; a.href = "?p=" + k; a.textContent = PLATFORMS[k];
+        grid.appendChild(a);
+      });
+    } else {
+      document.getElementById("main").hidden = false;
+      var zip = "recovery_" + id + ".zip", exe = "recovery_" + id + ".exe";
+      document.getElementById("dl-link").href = "https://github.com/mydataplz/download/releases/latest/download/" + zip;
+      document.querySelectorAll(".zip-name").forEach(function (el) { el.textContent = zip; });
+      document.querySelectorAll(".exe-name").forEach(function (el) { el.textContent = exe; });
+      document.querySelectorAll(".plat-name").forEach(function (el) { el.textContent = PLATFORMS[id]; });
+      document.getElementById("footer").textContent =
+        "Remote data recovery service · Questions and results are handled via " + PLATFORMS[id] + " messages.";
+    }
 
     var btn = document.getElementById("theme-toggle");
     function applyTheme(t) {

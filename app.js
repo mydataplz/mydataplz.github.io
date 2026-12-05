@@ -97,7 +97,7 @@ Object.keys(PLATFORMS).forEach(key => {
   if (key !== "generic") grid.appendChild(makePlatButton(key, PLATFORMS[key].name));
 });
 { const fv = document.createElement("a");
-  fv.className = "plat-btn"; fv.href = "en/"; fv.textContent = "Fiverr (English)";
+  fv.className = "plat-btn"; fv.href = "en/"; fv.textContent = "English";
   grid.appendChild(fv); }
 grid.appendChild(makePlatButton("generic", PLATFORMS.generic.label, true));
 
